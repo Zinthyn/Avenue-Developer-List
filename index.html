@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111114">
+  <title>Avenue Developer List</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101411;
+      --panel: #171d19;
+      --panel-2: #1c241f;
+      --panel-3: #222c26;
+      --line: #2d3931;
+      --text: #f0f3ee;
+      --muted: #9aa99d;
+      --faint: #738077;
+      --green: #b7f36b;
+      --green-dark: #192610;
+      --blue: #8ecaff;
+      --orange: #ffc278;
+      --red: #ff8585;
+      --shadow: 0 24px 70px #0007;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 80% -12%, #243126 0, transparent 42%), var(--bg); color: var(--text); min-height: 100vh; }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    .app { max-width: 1560px; margin: 0 auto; padding: 0 30px 56px; }
+    header { height: 78px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ffffff10; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.04em; font-size: 18px; }
+    .brand-mark { width: 34px; height: 34px; background: var(--green); color: #17210e; border-radius: 11px; display: grid; place-items: center; font-size: 18px; font-weight: 900; }
+    .brand small { display: block; color: var(--muted); letter-spacing: 0; font-size: 11px; font-weight: 500; margin-top: 1px; }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .save-state { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 8px; }
+    .save-dot { height: 7px; width: 7px; background: var(--green); border-radius: 50%; box-shadow: 0 0 14px #b7f36b80; }
+    .avatar { background: #29362e; border: 1px solid #3b4a40; color: #dce9df; border-radius: 50%; width: 34px; height: 34px; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+    .layout { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 34px; padding-top: 34px; }
+    aside { border-right: 1px solid #ffffff0d; padding-right: 22px; }
+    .side-label { color: var(--faint); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 4px 0 12px 11px; }
+    .nav { display: flex; flex-direction: column; gap: 4px; }
+    .nav button { appearance: none; border: 0; border-radius: 9px; background: transparent; color: var(--muted); text-align: left; padding: 10px 11px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%; }
+    .nav button:hover { background: #ffffff08; color: var(--text); }
+    .nav button.active { color: var(--text); background: #ffffff0d; }
+    .nav .count { margin-left: auto; color: var(--faint); font-size: 11px; }
+    .nav button.active .count { color: var(--green); }
+    .nav-icon { width: 18px; text-align: center; font-size: 14px; }
+    .side-divider { height: 1px; background: #ffffff10; margin: 24px 0; }
+    .project-card { margin-top: 38px; padding: 14px; border: 1px solid var(--line); background: #ffffff05; border-radius: 12px; }
+    .project-title { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 650; }
+    .project-title span:last-child { color: var(--green); font-size: 11px; }
+    .project-card p { margin: 7px 0 13px; font-size: 11px; line-height: 1.55; color: var(--muted); }
+    .mini-progress { height: 5px; border-radius: 8px; background: #2c382f; overflow: hidden; }
+    .mini-progress i { display: block; height: 100%; border-radius: inherit; background: var(--green); transition: width .25s; }
+    main { min-width: 0; }
+    .eyebrow { font-size: 11px; color: var(--green); text-transform: uppercase; letter-spacing: .13em; font-weight: 700; margin-bottom: 10px; }
+    h1 { margin: 0; font-size: clamp(26px, 3vw, 35px); letter-spacing: -.045em; line-height: 1.08; }
+    .intro { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+    .topline { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+    .actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+    .btn { border: 1px solid var(--line); background: #ffffff06; border-radius: 9px; padding: 9px 13px; cursor: pointer; font-size: 12px; font-weight: 650; transition: .15s; display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; }
+    .btn:hover { border-color: #54645a; background: #ffffff0c; }
+    .btn.primary { background: var(--green); border-color: var(--green); color: #18220f; }
+    .btn.primary:hover { background: #c8ff7e; }
+    .btn.danger { color: var(--red); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 27px 0 18px; }
+    .stat { padding: 16px 17px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg, #1a211c, #151a17); min-height: 92px; }
+    .stat-label { color: var(--muted); font-size: 11px; display: flex; justify-content: space-between; align-items: center; }
+    .stat-label span { color: var(--faint); font-size: 14px; }
+    .stat-value { font-size: 25px; letter-spacing: -.04em; font-weight: 720; margin-top: 8px; }
+    .stat-value small { color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: 0; }
+    .summary { border: 1px solid var(--line); background: linear-gradient(112deg, #20291f, #19211d 58%, #19231b); border-radius: 13px; padding: 18px 20px; margin-bottom: 26px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(180px, .6fr); gap: 24px; align-items: center; }
+    .summary-title { font-size: 13px; font-weight: 680; }
+    .summary-copy { color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .summary-bar-wrap { display: flex; align-items: center; gap: 11px; }
+    .summary-bar { height: 8px; border-radius: 10px; background: #303c32; flex: 1; overflow: hidden; }
+    .summary-bar i { display: block; height: 100%; background: var(--green); border-radius: inherit; transition: width .3s; }
+    .summary-percent { font-size: 13px; font-weight: 700; min-width: 38px; text-align: right; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 13px; }
+    .list-heading { display: flex; align-items: baseline; gap: 10px; }
+    .list-heading h2 { font-size: 15px; margin: 0; letter-spacing: -.02em; }
+    .list-heading span { color: var(--muted); font-size: 11px; }
+    .toolbar-right { display: flex; gap: 8px; align-items: center; }
+    .search { width: min(245px, 28vw); position: relative; }
+    .search span { position: absolute; left: 11px; top: 9px; color: var(--faint); font-size: 13px; }
+    .search input, .select { background: #171d19; border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; color: var(--text); outline: 0; font-size: 11px; }
+    .search input { width: 100%; padding-left: 31px; }
+    .search input:focus, .select:focus, .field input:focus, .field textarea:focus, .field select:focus { border-color: #819f83; box-shadow: 0 0 0 3px #b7f36b12; }
+    .select { cursor: pointer; }
+    .group { margin-top: 20px; }
+    .group-head { display: flex; align-items: center; gap: 9px; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #c7d2c9; text-transform: uppercase; margin: 0 0 9px; }
+    .group-head .group-dot { height: 7px; width: 7px; border-radius: 50%; background: var(--blue); }
+    .group-head small { font-size: 10px; color: var(--faint); font-weight: 500; letter-spacing: 0; }
+    .test-list { display: flex; flex-direction: column; gap: 8px; }
+    .test-card { border: 1px solid var(--line); background: linear-gradient(120deg, #1a201c, #171c19); border-radius: 11px; padding: 13px 14px; display: grid; grid-template-columns: 23px minmax(0, 1fr) auto; align-items: start; gap: 12px; transition: border-color .15s, background .15s; }
+    .test-card:hover { border-color: #435246; }
+    .test-card.is-passed { background: #171e18; }
+    .check { appearance: none; margin: 2px 0 0; width: 19px; height: 19px; border: 1px solid #526157; border-radius: 6px; background: #111713; cursor: pointer; display: grid; place-content: center; transition: .15s; }
+    .check:checked { background: var(--green); border-color: var(--green); }
+    .check:checked::after { content: "✓"; color: #18220f; font-size: 13px; font-weight: 900; line-height: 1; }
+    .test-main { min-width: 0; }
+    .test-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .test-title { font-size: 12px; font-weight: 650; line-height: 1.4; }
+    .is-passed .test-title { color: #a9b3aa; text-decoration: line-through; text-decoration-color: #657166; }
+    .test-desc { color: var(--muted); margin: 4px 0 9px; font-size: 11px; line-height: 1.5; }
+    .meta { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; color: var(--faint); font-size: 10px; }
+    .meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .priority { font-size: 9px; text-transform: uppercase; letter-spacing: .05em; border-radius: 5px; padding: 3px 6px; font-weight: 700; }
+    .priority.High { color: var(--red); background: #ff858513; }
+    .priority.Medium { color: var(--orange); background: #ffc27813; }
+    .priority.Low { color: #a4b9ab; background: #adbfaf13; }
+    .pill { border: 1px solid #344239; border-radius: 20px; padding: 4px 8px; color: #c2d0c5; background: #ffffff05; font-size: 10px; white-space: nowrap; }
+    .pill.status-In-progress { color: var(--blue); border-color: #37536b; background: #8ecaff0b; }
+    .pill.status-Rejected { color: var(--red); border-color: #6f3038; background: #ff687412; }
+    .pill.status-Passed { color: var(--green); border-color: #405633; background: #b7f36b0b; }
+    .card-actions { display: flex; align-items: center; gap: 7px; }
+    .icon-btn { border: 0; color: var(--faint); background: transparent; border-radius: 6px; padding: 5px 7px; cursor: pointer; font-size: 13px; }
+    .icon-btn:hover { color: var(--text); background: #ffffff0c; }
+    .empty { text-align: center; border: 1px dashed #3a493e; border-radius: 12px; padding: 44px 15px; color: var(--muted); font-size: 12px; }
+    .empty strong { display: block; color: var(--text); font-size: 14px; margin-bottom: 5px; }
+    .footer-note { color: var(--faint); font-size: 10px; padding: 22px 0 0; display: flex; justify-content: space-between; gap: 15px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 10; background: #080b09b8; backdrop-filter: blur(7px); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(560px, 100%); max-height: 92vh; overflow: auto; background: #1a211d; border: 1px solid #3c4a40; border-radius: 16px; box-shadow: var(--shadow); padding: 22px; }
+    .modal-head { display: flex; align-items: start; justify-content: space-between; margin-bottom: 19px; }
+    .modal-head h3 { margin: 0; font-size: 18px; letter-spacing: -.03em; }
+    .modal-head p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .close-btn { background: transparent; border: 0; color: var(--muted); font-size: 21px; cursor: pointer; line-height: 1; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #c4cec6; font-size: 10px; font-weight: 650; }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #111713; color: var(--text); outline: 0; padding: 10px; font-size: 11px; }
+    .field textarea { min-height: 79px; resize: vertical; line-height: 1.5; }
+    .form-actions { margin-top: 18px; display: flex; justify-content: space-between; gap: 9px; }
+    .form-actions-right { display: flex; gap: 8px; }
+    .toast { position: fixed; z-index: 20; bottom: 23px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #e4f2dc; color: #1a2817; border-radius: 9px; padding: 10px 14px; font-size: 12px; font-weight: 650; box-shadow: var(--shadow); transition: .2s; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .file-hidden { display: none; }
+    /* Avenue-inspired visual theme: charcoal, signal red, condensed display type, crisp edges. */
+    :root {
+      --bg: #101114;
+      --panel: #17181c;
+      --panel-2: #1c1d22;
+      --panel-3: #24252b;
+      --line: #34353c;
+      --text: #f3f3f5;
+      --muted: #a3a4aa;
+      --faint: #76777e;
+      --green: #6fce91;
+      --green-dark: #13251a;
+      --blue: #9cbde9;
+      --orange: #f3bd78;
+      --red: #ff6874;
+      --accent: #f21d36;
+      --accent-deep: #bc1428;
+      --ice: #f1f3f5;
+      --shadow: 0 24px 70px #000a;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse at 50% -22%, #49202742 0, transparent 47%),
+        repeating-linear-gradient(132deg, #ffffff04 0 1px, transparent 1px 12px);
+    }
+    .app { max-width: 1540px; }
+    header {
+      position: relative;
+      height: 78px;
+      margin-top: 16px;
+      padding: 0 18px;
+      background: #111216e8;
+      border: 1px solid #303137;
+      border-bottom-color: #45464d;
+      box-shadow: 0 14px 38px #0004;
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0, var(--ice) 15%, #8b8d92 48%, var(--accent) 85%, transparent 100%);
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -13px;
+      height: 13px;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, #62636b, #62636b) 0 1px / 100% 1px no-repeat,
+        radial-gradient(circle at 7px 8px, #fa3448 0 2px, #ff9aa3 3px, transparent 5px) 0 0 / 68px 13px repeat-x,
+        radial-gradient(circle at 7px 8px, #ffd16f 0 2px, #fff0c1 3px, transparent 5px) 17px 0 / 68px 13px repeat-x,
+        radial-gradient(circle at 7px 8px, #f8f8f5 0 2px, #ffffff 3px, transparent 5px) 34px 0 / 68px 13px repeat-x,
+        radial-gradient(circle at 7px 8px, #51c982 0 2px, #adf4c1 3px, transparent 5px) 51px 0 / 68px 13px repeat-x;
+      filter: drop-shadow(0 1px 3px #ffffff30);
+    }
+    .brand { gap: 11px; font-family: inherit; font-size: 19px; letter-spacing: .035em; text-transform: uppercase; }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      background: var(--ice);
+      color: var(--accent);
+      border: 1px solid #fff;
+      border-radius: 2px;
+      box-shadow: inset 0 3px 0 var(--accent), 0 3px 0 #0008;
+      font-family: inherit;
+      font-size: 20px;
+    }
+    .brand small { color: #bfc0c5; font-family: inherit; font-size: 10px; letter-spacing: .1em; }
+    .save-state { text-transform: uppercase; letter-spacing: .07em; font-size: 9px; font-weight: 700; }
+    .save-dot { background: var(--green); box-shadow: 0 0 12px #6fce9180; }
+    .avatar { border-radius: 2px; background: #222329; border-color: #484950; color: var(--ice); }
+    .layout { padding-top: 30px; }
+    aside { border-right-color: #ffffff12; }
+    .side-label, .eyebrow, .group-head, .list-heading h2, .summary-title {
+      font-family: inherit;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .side-label { color: #999aa1; font-size: 11px; }
+    .nav { gap: 3px; }
+    .nav button { border-radius: 2px; text-transform: uppercase; letter-spacing: .035em; font-size: 11px; }
+    .nav button:hover { background: #ffffff09; }
+    .nav button.active { color: #fff; background: linear-gradient(90deg, #f21d3619, #ffffff08); box-shadow: inset 2px 0 0 var(--accent); }
+    .nav button.active .count { color: var(--accent); }
+    .side-divider { background: #ffffff16; }
+    .project-card, .stat, .summary, .test-card, .modal {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      border-color: #36373e;
+      background-color: var(--panel);
+    }
+    .project-card::before, .stat::before, .summary::before, .test-card::before, .modal::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #f4f5f6 0, #9da0a5 35%, #34353a 76%, #f21d36 100%);
+      opacity: .82;
+      pointer-events: none;
+    }
+    .project-card { background: linear-gradient(140deg, #1b1c21, #131418); }
+    .project-title { text-transform: uppercase; letter-spacing: .035em; font-size: 11px; }
+    .project-title span:last-child { color: var(--accent); }
+    .mini-progress { background: #35363d; border-radius: 1px; }
+    .mini-progress i { background: var(--accent); border-radius: 1px; }
+    .eyebrow { color: var(--accent); font-size: 11px; }
+    h1 {
+      font-family: inherit;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: clamp(38px, 5.3vw, 62px);
+      letter-spacing: .005em;
+      line-height: .96;
+      text-shadow: 0 3px 0 #0008;
+    }
+    h1 .title-accent { display: block; color: var(--accent); }
+    .intro { margin-top: 11px; }
+    .btn {
+      position: relative;
+      border-radius: 2px;
+      border-color: #44454c;
+      background: #15161a;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .btn:hover { border-color: #888a90; background: #222329; }
+    .btn.primary {
+      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: inset 0 3px 0 #fff8, 0 3px 0 #0008;
+    }
+    .btn.primary:hover { background: #ff344a; }
+    .btn.danger { color: var(--red); }
+    .stat { min-height: 94px; background: linear-gradient(145deg, #1d1e23, #141519); }
+    .stat-label { text-transform: uppercase; letter-spacing: .06em; font-size: 10px; font-weight: 700; }
+    .stat-value { font-family: inherit; letter-spacing: .02em; font-weight: 500; font-size: 29px; }
+    .summary { background: linear-gradient(112deg, #202126, #17181d 60%, #27171c); }
+    .summary-title { font-size: 15px; }
+    .summary-bar { border-radius: 1px; background: #37383e; }
+    .summary-bar i { background: var(--accent); border-radius: 1px; }
+    .summary-percent { color: var(--accent); font-family: inherit; font-size: 17px; font-weight: 500; }
+    .list-heading h2 { font-size: 16px; letter-spacing: .05em; }
+    .search input, .select, .field input, .field select, .field textarea {
+      background: #121317;
+      border-color: #393a41;
+      border-radius: 2px;
+    }
+    .search input:focus, .select:focus, .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px #f21d3618;
+    }
+    .group-head { color: #ededf0; font-size: 12px; letter-spacing: .1em; }
+    .group-head .group-dot { background: var(--accent); box-shadow: 0 0 9px #f21d3666; }
+    .test-card { background: linear-gradient(120deg, #1b1c21, #15161a); }
+    .test-card:hover { border-color: #696a71; background: linear-gradient(120deg, #222329, #18191e); }
+    .test-card.is-passed { background: #171a19; }
+    .check { border-radius: 2px; border-color: #777980; background: #111216; }
+    .check:checked { background: var(--accent); border-color: var(--accent); }
+    .check:checked::after { color: #fff; }
+    .test-title { font-size: 13px; }
+    .priority { border-radius: 2px; }
+    .pill { border-radius: 2px; border-color: #44454b; color: #d0d1d5; background: #ffffff05; }
+    .pill.status-In-progress { color: #b6d4fa; border-color: #405576; background: #9cbde912; }
+    .pill.status-Rejected { color: #ff8b94; border-color: #6f3038; background: #ff687412; }
+    .pill.status-Passed { color: #8ee4aa; border-color: #335f40; background: #6fce9112; }
+    .icon-btn:hover { color: #fff; background: #ffffff12; }
+    .empty { border-radius: 3px; border-color: #4a4b52; }
+    .modal { background: #1a1b20; border-color: #4b4c53; }
+    .field label { text-transform: uppercase; letter-spacing: .07em; font-size: 10px; }
+    .field input, .field select, .field textarea { border-radius: 2px; }
+    .toast { border-radius: 2px; background: #f3f3f5; color: #191a1e; }
+    @media (max-width: 650px) {
+      header { height: 64px; margin-top: 10px; padding: 0 11px; }
+      h1 { font-size: clamp(37px, 11vw, 54px); }
+    }
+    @media (max-width: 900px) { .layout { grid-template-columns: 190px minmax(0, 1fr); gap: 22px; } .app { padding-left: 20px; padding-right: 20px; } .stats { grid-template-columns: repeat(2, 1fr); } .topline { align-items: flex-start; flex-direction: column; } }
+    @media (max-width: 650px) { .app { padding: 0 15px 40px; } header { height: 64px; } .save-state { display: none; } .layout { display: block; padding-top: 22px; } aside { border: 0; padding: 0; margin-bottom: 24px; } .side-label, .side-divider, .project-card { display: none; } .nav { flex-direction: row; overflow-x: auto; padding: 3px 0 7px; } .nav button { width: auto; flex: 0 0 auto; padding: 8px 11px; border: 1px solid transparent; } .nav button.active { border-color: var(--line); } .nav .count { display: none; } .stats { gap: 8px; margin-top: 20px; } .stat { padding: 13px; min-height: 83px; } .stat-value { font-size: 22px; } .summary { grid-template-columns: 1fr; gap: 13px; padding: 15px; } .toolbar { align-items: flex-start; flex-direction: column; } .toolbar-right { width: 100%; } .search { width: 100%; flex: 1; } .select { max-width: 130px; } .test-card { grid-template-columns: 22px minmax(0,1fr); gap: 9px; } .card-actions { grid-column: 2; justify-content: flex-start; margin-top: -2px; } .form-grid { grid-template-columns: 1fr; } .field.full { grid-column: auto; } .footer-note { flex-direction: column; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    /* Clearer typography and responsive animated Avenue masthead. */
+    :root { font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif; }
+    body { font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif; line-height: 1.5; }
+    header {
+      position: sticky;
+      top: 10px;
+      z-index: 8;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      height: 74px;
+      margin: 12px 0 26px;
+      padding: 0 14px;
+      overflow: visible;
+    }
+    header::after { content: none; }
+    .brand { display: flex; align-items: center; width: max-content; text-decoration: none; font-family: inherit; }
+    .brand img { display: block; width: 104px; height: 60px; object-fit: contain; border-radius: 5px; background: #fff; }
+    .header-links { display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .top-link {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 15px;
+      border: 1px solid #414248;
+      border-radius: 2px;
+      background: #1b1c21;
+      color: #f3f3f5;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .07em;
+      transition: background .18s, border-color .18s, transform .18s;
+    }
+    .top-link span { color: #c9cacf; }
+    .top-link:hover { background: #2a2b31; border-color: #85868c; transform: translateY(-1px); }
+    .top-link.discord-link { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 3px 0 #ffffff40, 0 3px 0 #0007; }
+    .top-link.discord-link span { color: #fff; }
+    .top-link.discord-link:hover { background: #ff344a; border-color: #ff344a; }
+    .top-link:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .header-right { justify-self: end; }
+    .avatar { font-size: 10px; letter-spacing: .04em; }
+    .brand, .brand-mark, h1, .btn, .stat-value, .summary-percent,
+    .side-label, .eyebrow, .group-head, .list-heading h2, .summary-title {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    }
+    .side-label, .eyebrow, .group-head, .list-heading h2, .summary-title { font-weight: 750; letter-spacing: .04em; }
+    h1 { font-weight: 800; text-transform: none; letter-spacing: -.035em; line-height: 1.02; text-shadow: 0 2px 0 #0008; }
+    h1 .title-accent { display: block; color: var(--accent); }
+    .btn { text-transform: none; letter-spacing: .01em; font-size: 13px; font-weight: 700; }
+    .nav button { text-transform: none; letter-spacing: .01em; font-size: 13px; }
+    .stat-value { letter-spacing: -.025em; font-weight: 750; }
+    .summary-percent { font-weight: 750; }
+    .group-head { font-size: 12px; }
+    .meta { font-size: 11px; }
+    .test-title { font-size: 14px; }
+    .test-desc { font-size: 12px; }
+    .pill { font-size: 11px; }
+    .stat-label { font-size: 11px; }
+    .field label { text-transform: none; letter-spacing: .01em; font-size: 12px; }
+    .field-help { color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .resolution-field textarea { min-height: 86px; }
+    .outcome-reason {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-left: 2px solid var(--green);
+      background: #6fce910e;
+      color: #c6d9cc;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .outcome-reason strong { color: #91e2a8; font-size: 11px; }
+    .outcome-reason.is-rejected { border-color: var(--red); background: #ff68740d; color: #e0c4c7; }
+    .outcome-reason.is-rejected strong { color: #ff8790; }
+    .outcome-reason.is-missing { border-color: var(--orange); background: #f3bd780d; color: #e4d5bc; }
+    .outcome-reason.is-missing strong { color: var(--orange); }
+    .media-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 3px; }
+    .media-empty { color: var(--faint); font-size: 11px; padding: 7px 0; }
+    .media-pending, .card-attachment {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 148px;
+      min-width: 0;
+      padding: 7px;
+      border: 1px solid #414248;
+      border-radius: 3px;
+      background: #111216;
+    }
+    .media-preview, .card-attachment img, .card-attachment video {
+      display: block;
+      width: 100%;
+      height: 88px;
+      object-fit: cover;
+      background: #090a0d;
+      border: 1px solid #32333a;
+      border-radius: 2px;
+    }
+    .media-pending-name, .card-attachment-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #c6c7cc;
+      font-size: 10px;
+    }
+    .media-remove { align-self: flex-start; padding: 4px 7px; font-size: 10px; }
+    .card-media { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .card-attachment { width: min(220px, 100%); padding: 5px; }
+    .card-attachment a { display: block; text-decoration: none; }
+    .card-attachment img, .card-attachment video { height: 112px; }
+    .media-missing .media-preview, .card-attachment.media-missing img, .card-attachment.media-missing video { display: none; }
+    .media-missing::after { content: "File unavailable in this browser"; color: var(--orange); font-size: 10px; }
+    .modal { max-height: 92vh; overflow-y: auto; }
+    .field[hidden] { display: none; }
+    @media (max-width: 650px) {
+      header { height: 66px; margin: 10px 0 24px; padding: 0 10px; grid-template-columns: auto 1fr; }
+      .brand img { width: 82px; height: 48px; }
+      .header-links { justify-self: end; gap: 6px; }
+      .top-link { min-height: 34px; padding: 7px 9px; gap: 5px; font-size: 10px; }
+      .header-right { display: none; }
+    }
+    body.modal-open { overflow: hidden; }
+    .team-link { cursor: pointer; font-family: inherit; }
+    .team-link span { color: #ffd36f; }
+    .team-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background: #08090cce;
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .28s ease, visibility .28s ease;
+    }
+    .team-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .team-dialog {
+      position: relative;
+      width: min(940px, 100%);
+      max-height: min(90vh, 940px);
+      overflow-y: auto;
+      padding: clamp(20px, 4vw, 38px);
+      border: 1px solid #505158;
+      border-radius: 9px;
+      background:
+        radial-gradient(ellipse at 100% 0, #f21d3619, transparent 42%),
+        repeating-linear-gradient(135deg,#ffffff04 0 1px,transparent 1px 13px),
+        #15161a;
+      box-shadow: 0 32px 100px #000b;
+      transform: translateY(18px) scale(.985);
+      opacity: 0;
+      transition: transform .35s cubic-bezier(.2,.75,.2,1), opacity .3s ease;
+    }
+    .team-backdrop.open .team-dialog { transform: translateY(0) scale(1); opacity: 1; }
+    .team-dialog::before { content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#f4f5f6,var(--accent) 42%,#ffd36f 75%,#46ca83); }
+    .team-dialog-head { display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:28px; }
+    .team-dialog-head .eyebrow { margin:0 0 8px; }
+    .team-dialog-head h2 { margin:0;color:var(--text);font-size:clamp(25px,4vw,38px);line-height:1.05;letter-spacing:-.04em; }
+    .team-dialog-head p { margin:9px 0 0;color:var(--muted);font-size:14px; }
+    .team-close { width:39px;height:39px;flex:none;border:1px solid #44454c;border-radius:4px;background:#1d1e23;color:#ddd;font-size:25px;line-height:1;cursor:pointer;transition:background .2s,transform .2s; }
+    .team-close:hover { background:#303138;transform:rotate(90deg); }
+    .team-section { margin-top:25px; }
+    .team-section-head { display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #ffffff17; }
+    .team-section-head h3 { margin:0;color:#fff;font-size:14px;letter-spacing:.04em; }
+    .team-section-head span { color:var(--faint);font-size:11px; }
+    .team-grid { display:grid;gap:10px; }
+    .owners-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .developers-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+    .member-card {
+      position:relative;
+      min-width:0;
+      display:flex;
+      align-items:center;
+      gap:11px;
+      padding:11px 12px;
+      border:1px solid #35363d;
+      border-radius:5px;
+      background:linear-gradient(135deg,#202126,#17181c);
+      animation:memberIn .45s both;
+      animation-delay:var(--delay,0ms);
+      transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+    }
+    .member-card:hover { transform:translateY(-3px);border-color:#777980;background:linear-gradient(135deg,#28292f,#1a1b20);box-shadow:0 10px 28px #0005; }
+    .member-avatar { width:45px;height:45px;flex:none;object-fit:cover;border-radius:50%;border:2px solid #6c6d74;box-shadow:0 0 0 3px #ffffff08; }
+    .owner-card .member-avatar { border-color:var(--accent);box-shadow:0 0 0 3px #f21d3620; }
+    .member-copy { min-width:0; }
+    .member-name { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f2f2f4;font-size:12px;font-weight:750; }
+    .member-role { display:block;margin-top:3px;color:#9ea0a6;font-size:10px; }
+    .owner-card .member-role { color:#ff7a86; }
+    .team-dialog-foot { display:flex;align-items:center;gap:8px;margin-top:28px;padding-top:15px;border-top:1px solid #ffffff17;color:var(--muted);font-size:11px; }
+    .team-foot-dot { width:7px;height:7px;border-radius:50%;background:#55cf86;box-shadow:0 0 12px #55cf8699; }
+    .group-toggle { width:100%;padding:3px 4px 9px;border:0;background:transparent;text-align:left;cursor:pointer; }
+    .group-toggle .group-title { flex:1; }
+    .group-toggle .group-chevron { color:#9a9ba1;font-size:16px;transition:transform .25s ease,color .25s; }
+    .group-progress { width:112px;flex:none;display:flex;flex-direction:column;gap:3px;color:#a4a5ab;font-size:9px;font-weight:600;letter-spacing:0;text-transform:none; }
+    .group-progress > i { display:block;width:100%;height:3px;overflow:hidden;border-radius:2px;background:#393a40; }
+    .group-progress > i > b { display:block;height:100%;border-radius:inherit;background:var(--accent);transition:width .5s cubic-bezier(.2,.7,.2,1); }
+    .group.collapsed .group-chevron { transform:rotate(-90deg);color:var(--accent); }
+    .group-panel { display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .32s cubic-bezier(.2,.7,.2,1),opacity .22s ease; }
+    .group-panel > .test-list { min-height:0;overflow:hidden; }
+    .group.collapsed .group-panel { grid-template-rows:0fr;opacity:0; }
+    .group { animation:sectionIn .42s both; }
+    .test-card { animation:cardIn .42s both;animation-delay:var(--stagger,0ms);transition:transform .22s,border-color .18s,background .18s,box-shadow .22s; }
+    .test-card:hover { transform:translateY(-2px);box-shadow:0 9px 24px #0003; }
+    .test-card .check { transition:transform .18s,background .18s,border-color .18s,box-shadow .18s; }
+    .test-card .check:hover { transform:scale(1.12); }
+    .test-title { flex:1; }
+    .detail-toggle { display:inline-flex;align-items:center;gap:5px;flex:none;border:1px solid #3c3d44;border-radius:3px;background:#ffffff04;color:#a9abb1;padding:4px 7px;font-size:10px;cursor:pointer;transition:color .18s,border-color .18s,background .18s; }
+    .detail-toggle:hover { color:#fff;border-color:#777980;background:#ffffff0c; }
+    .detail-chevron { color:var(--accent);font-size:13px;line-height:1; }
+    .card-extra { display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s cubic-bezier(.2,.7,.2,1),opacity .22s ease,margin .22s ease; }
+    .card-extra-inner { min-height:0;overflow:hidden; }
+    .test-card.expanded .card-extra { grid-template-rows:1fr;opacity:1;margin-top:7px; }
+    .no-extra { display:block;padding:9px 10px;border-left:2px solid #606169;background:#ffffff05;color:#9c9da4;font-size:11px; }
+    .nav button, .select, .icon-btn { transition:background .18s,color .18s,border-color .18s,transform .18s; }
+    .nav button:active, .btn:active, .top-link:active { transform:scale(.97); }
+    .summary-bar i { transition:width .65s cubic-bezier(.2,.7,.2,1); }
+    .stats { grid-template-columns:repeat(5,minmax(0,1fr)); }
+    @keyframes memberIn { from{opacity:0;transform:translateY(9px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes sectionIn { from{opacity:0;transform:translateY(7px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes cardIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    @media (max-width:900px) { .developers-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }.stats { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (max-width:650px) {
+      .team-backdrop { padding:10px; }
+      .team-dialog { max-height:94vh;padding:21px 15px; }
+      .team-dialog-head h2 { font-size:27px; }
+      .team-section-head { align-items:flex-start;flex-direction:column;gap:3px; }
+      .owners-grid,.developers-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:7px; }
+      .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .member-card { flex-direction:column;align-items:flex-start;padding:10px;gap:7px; }
+      .member-avatar { width:43px;height:43px; }
+      .group-toggle { gap:7px; }
+      .group-progress { width:74px;font-size:8px; }
+    }
+    @media (max-width:400px) {
+      header { padding:0 7px; }
+      .brand img { width:70px;height:40px; }
+      .header-links { gap:4px; }
+      .top-link { min-height:31px;padding:5px 6px;gap:3px;font-size:9px;letter-spacing:.04em; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .team-dialog,.team-backdrop,.member-card,.group,.test-card,.group-panel,.top-link,.team-close,.card-extra,.detail-toggle { transition:none !important;animation:none !important; }
+      .group-panel,.card-extra { transition:none !important; }
+    }
+    .header-illumination {
+      position:absolute;
+      left:12px;
+      right:12px;
+      bottom:-2px;
+      height:2px;
+      overflow:visible;
+      background:linear-gradient(90deg,transparent 0%,#f21d36 15%,#ff7758 33%,#f4f5f6 50%,#c8b5ff 67%,#f21d36 84%,transparent 100%);
+      background-size:220% 100%;
+      opacity:.72;
+      box-shadow:0 0 7px #f21d3650;
+      animation:ambientLine 8s ease-in-out infinite;
+      pointer-events:none;
+    }
+    .header-illumination::after {
+      content:"";
+      position:absolute;
+      top:-5px;
+      left:-18%;
+      width:34%;
+      height:12px;
+      border-radius:50%;
+      background:radial-gradient(ellipse, #fff9 0%, #ff5367a8 24%, #f21d3600 74%);
+      filter:blur(2px);
+      animation:lightSweep 7s cubic-bezier(.45,0,.55,1) infinite;
+    }
+    body::before {
+      content:"";
+      position:fixed;
+      z-index:-1;
+      inset:-24vh -12vw;
+      pointer-events:none;
+      background:radial-gradient(ellipse at 18% 9%,#f21d3615 0,transparent 38%),radial-gradient(ellipse at 83% 16%,#a84a7b0d 0,transparent 34%);
+      animation:ambientDrift 18s ease-in-out infinite alternate;
+    }
+    .layout { view-transition-name:page-layout; }
+    .layout.page-refresh { animation:layoutReveal .4s cubic-bezier(.2,.72,.2,1) both; }
+    ::view-transition-old(page-layout) { animation:layoutExit .16s ease-in both; }
+    ::view-transition-new(page-layout) { animation:layoutReveal .38s cubic-bezier(.2,.72,.2,1) both; }
+    .detail-chevron {
+      display:inline-block;
+      width:7px;
+      height:7px;
+      border-right:1.7px solid var(--accent);
+      border-bottom:1.7px solid var(--accent);
+      border-radius:0 0 1px 0;
+      transform:rotate(45deg) translateY(-2px);
+      margin:0 2px 3px 1px;
+      transition:transform .2s ease, border-color .2s ease;
+    }
+    .detail-toggle[aria-expanded="true"] .detail-chevron { transform:rotate(225deg) translateY(-1px);margin-bottom:-2px; }
+    .detail-toggle { min-width:74px;justify-content:center;line-height:1.15; }
+    .detail-toggle[aria-expanded="true"] { color:#fff;border-color:#707178;background:#ffffff0b; }
+    @keyframes ambientLine { 0%,100%{background-position:0% 50%;opacity:.56;filter:hue-rotate(0deg) brightness(.9)} 48%{background-position:100% 50%;opacity:.96;filter:hue-rotate(12deg) brightness(1.18)} 54%{opacity:.52} 60%{opacity:.92} }
+    @keyframes lightSweep { 0%{left:-20%;opacity:.1} 18%{opacity:.8} 42%{opacity:1} 58%{opacity:.55} 100%{left:108%;opacity:.08} }
+    @keyframes ambientDrift { from{transform:translate3d(-1.5%,0,0) scale(.98);opacity:.38;filter:hue-rotate(0deg)} to{transform:translate3d(1.5%,1%,0) scale(1.03);opacity:.78;filter:hue-rotate(16deg)} }
+    @keyframes layoutReveal { from{opacity:.2;filter:blur(4px);transform:translateY(8px)} to{opacity:1;filter:blur(0);transform:translateY(0)} }
+    @keyframes layoutExit { to{opacity:0;filter:blur(3px);transform:translateY(-4px)} }
+    @media (max-width:650px) { .header-illumination { left:7px;right:7px; } }
+    @media (prefers-reduced-motion:reduce) {
+      body::before,.header-illumination,.header-illumination::after { animation:none !important; }
+      .layout.page-refresh { animation:none !important; }
+      ::view-transition-old(page-layout),::view-transition-new(page-layout) { animation:none !important; }
+      .detail-chevron { transition:none !important; }
+    }
+    [hidden] { display:none !important; }
+    .stats { grid-template-columns:repeat(5,minmax(0,1fr)); }
+    body.can-manage-fixed .stats { grid-template-columns:repeat(6,minmax(0,1fr)); }
+    .fixed-stat { border-top-color:#71d6c2; }
+    .fixed-stat .stat-label span { color:#71d6c2; }
+    .pill.status-Fixed { color:#9ce8d9;border-color:#28665c;background:#4fcbb015; }
+    .fixed-reason { border-color:#71d6c2;background:#4fcbb00d;color:#c0e5dd; }
+    .fixed-reason strong { color:#8de4d2; }
+    .fixed-meta { color:#8de4d2!important; }
+    .fixed-panel-note { color:var(--muted);font-size:12px;line-height:1.5; }
+    @media(max-width:900px) { .stats,body.can-manage-fixed .stats { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media(max-width:650px) { .stats,body.can-manage-fixed .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:650px) {
+      .header-links { gap:3px; }
+      .header-links .top-link { padding:6px 5px;font-size:9px;gap:3px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <a class="brand" href="https://avenueroleplay.co.uk/" target="_blank" rel="noopener noreferrer" aria-label="The Avenue website">
+        <img src="assets/avenue-logo.png" alt="The Avenue SA1, City of Los Santos">
+      </a>
+      <nav class="header-links" aria-label="Avenue links">
+        <a class="top-link" href="https://avenueroleplay.co.uk/" target="_blank" rel="noopener noreferrer">Website <span aria-hidden="true">↗</span></a>
+        <a class="top-link discord-link" href="https://discord.gg/avenueroleplay" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span></a>
+        <button class="top-link team-link" id="teamBtn" type="button" aria-haspopup="dialog" aria-controls="teamBackdrop">Team <span aria-hidden="true">✦</span></button>
+      </nav>
+      <div class="header-right"><div class="save-state"><i class="save-dot"></i><span id="saveLabel">Saved in this browser</span></div><div class="avatar" id="headerAvatar" title="Local workspace">DEV</div></div>
+      <div class="header-illumination" aria-hidden="true"></div>
+    </header>
+    <div class="layout" id="pageLayout">
+      <aside>
+        <div class="side-label">Workspace</div>
+        <nav class="nav" id="statusNav" aria-label="Filter tests">
+          <button class="active" data-filter="All"><span class="nav-icon">▦</span>All checks <span class="count" id="countAll">0</span></button>
+          <button data-filter="To do"><span class="nav-icon">◯</span>To do <span class="count" id="countTodo">0</span></button>
+          <button data-filter="In progress"><span class="nav-icon">◷</span>In progress <span class="count" id="countProgress">0</span></button>
+          <button data-filter="Passed"><span class="nav-icon">✓</span>Passed <span class="count" id="countPassed">0</span></button>
+          <button data-filter="Rejected"><span class="nav-icon">⊘</span>Rejected <span class="count" id="countRejected">0</span></button>
+          <button data-filter="Fixed" id="fixedFilterButton" hidden><span class="nav-icon">⌁</span>Fixed <span class="count" id="countFixed">0</span></button>
+        </nav>
+        <div class="side-divider"></div>
+        <div class="side-label">Categories</div>
+        <nav class="nav" id="categoryNav" aria-label="Filter by category"></nav>
+        <div class="project-card">
+          <div class="project-title"><span>Server QA progress</span><span id="sidePercent">0%</span></div>
+          <p id="sideProgressCopy">Your first checklist is ready to go.</p>
+          <div class="mini-progress"><i id="sideProgressBar" style="width:0%"></i></div>
+        </div>
+      </aside>
+      <main>
+        <div class="topline">
+          <div><div class="eyebrow">Server QA / Full testing run</div><h1>Avenue <span class="title-accent">Developer List</span></h1><p class="intro">Everything to verify, organized by feature area.</p></div>
+          <div class="actions">
+            <button class="btn" id="importBtn" title="Load a previously exported checklist">↥ <span>Import</span></button>
+            <input class="file-hidden" id="importFile" type="file" accept="application/json,.json">
+            <button class="btn" id="exportBtn">↧ <span>Export</span></button>
+            <button class="btn primary" id="addBtn">＋ <span>Add a check</span></button>
+          </div>
+        </div>
+        <section class="stats" aria-label="Checklist summary">
+          <div class="stat"><div class="stat-label">Total checks <span>▦</span></div><div class="stat-value" id="totalStat">0</div></div>
+          <div class="stat"><div class="stat-label">Passed <span style="color:var(--green)">✓</span></div><div class="stat-value" id="passedStat">0 <small>checks</small></div></div>
+          <div class="stat"><div class="stat-label">To do <span style="color:var(--orange)">◯</span></div><div class="stat-value" id="todoStat">0 <small>checks</small></div></div>
+          <div class="stat"><div class="stat-label">In progress <span style="color:var(--blue)">◷</span></div><div class="stat-value" id="inProgressStat">0 <small>checks</small></div></div>
+          <div class="stat"><div class="stat-label">Rejected <span style="color:var(--red)">⊘</span></div><div class="stat-value" id="rejectedStat">0 <small>checks</small></div></div>
+          <div class="stat fixed-stat" id="fixedStat" hidden><div class="stat-label">Fixed <span>⌁</span></div><div class="stat-value" id="fixedStatValue">0 <small>checks</small></div></div>
+        </section>
+        <section class="summary">
+          <div><div class="summary-title">Testing progress</div><div class="summary-copy" id="progressCopy">Add a check to start tracking this test run.</div></div>
+          <div class="summary-bar-wrap"><div class="summary-bar"><i id="progressBar" style="width:0%"></i></div><div class="summary-percent" id="progressPercent">0%</div></div>
+        </section>
+        <div class="toolbar">
+          <div class="list-heading"><h2 id="listTitle">All checks</h2><span id="visibleCount">0 checks</span></div>
+          <div class="toolbar-right"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search checks… (Ctrl+K)" aria-label="Search checks"></label><select class="select" id="sortSelect" aria-label="Sort checks"><option value="priority">Priority: high first</option><option value="recent">Recently updated</option><option value="alpha">Name: A to Z</option></select></div>
+        </div>
+        <div id="checklist"></div>
+        <div class="footer-note"><span id="footerSaveNote">Changes save automatically in this browser · Ctrl+K opens search.</span><span id="footerShareNote">Export a JSON backup to share or move this checklist.</span></div>
+      </main>
+    </div>
+  </div>
+  <div class="team-backdrop" id="teamBackdrop" aria-hidden="true">
+    <section class="team-dialog" role="dialog" aria-modal="true" aria-labelledby="teamTitle" aria-describedby="teamDescription">
+      <div class="team-dialog-head">
+        <div><div class="eyebrow">Avenue / The people</div><h2 id="teamTitle">The team behind the city</h2><p id="teamDescription">Owners and developers keeping the Avenue moving.</p></div>
+        <button class="team-close" id="teamClose" type="button" aria-label="Close team panel">×</button>
+      </div>
+      <section class="team-section" aria-labelledby="ownersTitle">
+        <div class="team-section-head"><h3 id="ownersTitle">Owners</h3><span>Direction · Community · Operations</span></div>
+        <div class="team-grid owners-grid" id="ownerGrid"></div>
+      </section>
+      <section class="team-section" aria-labelledby="developersTitle">
+        <div class="team-section-head"><h3 id="developersTitle">Developers</h3><span>Building and improving the city</span></div>
+        <div class="team-grid developers-grid" id="developerGrid"></div>
+      </section>
+      <div class="team-dialog-foot"><span class="team-foot-dot"></span>One team. One city. Always in progress.</div>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head"><div><h3 id="modalTitle">Add a check</h3><p id="modalSub">Write down a task for the team to verify.</p></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <form id="checkForm">
+        <div class="form-grid">
+          <div class="field full"><label for="fTitle">Check title *</label><input id="fTitle" required maxlength="120" placeholder="e.g. User can reset their password"></div>
+          <div class="field"><label for="fCategory">Category *</label><input id="fCategory" required maxlength="40" list="categorySuggestions" placeholder="e.g. Authentication"><datalist id="categorySuggestions"></datalist></div>
+          <div class="field"><label for="fPriority">Priority</label><select id="fPriority"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+          <div class="field" id="statusField"><label for="fStatus">Status</label><select id="fStatus"><option>To do</option><option>In progress</option><option>Passed</option><option>Rejected</option><option id="fFixedOption" value="Fixed" hidden>Fixed</option></select></div>
+          <div class="field"><label for="fOwner">Owner</label><input id="fOwner" maxlength="50" placeholder="Name or team"></div>
+          <div class="field"><label for="fEnvironment">Environment</label><input id="fEnvironment" maxlength="60" placeholder="e.g. Staging · Chrome"></div>
+          <div class="field full"><label for="fDetails">Steps / expected result</label><textarea id="fDetails" maxlength="1200" placeholder="What should the developer or tester do? What should happen?"></textarea></div>
+          <div class="field full"><label for="fReasoning">Reason / context</label><textarea id="fReasoning" maxlength="800" placeholder="Why is this check needed? Add background or context for the team."></textarea></div>
+          <div class="field full resolution-field" id="reasonField" hidden><label id="reasonLabel" for="fReason">Outcome reason</label><textarea id="fReason" maxlength="800" placeholder="Add the reason for this outcome. This will appear on the checklist."></textarea><small class="field-help" id="reasonHelp">A short note helps the team understand this result.</small></div>
+          <div class="field full resolution-field" id="fixReasonField" hidden><label for="fFixReason">Fix summary *</label><textarea id="fFixReason" maxlength="800" placeholder="What was changed to resolve this issue?"></textarea><small class="field-help">This appears in the Fixed panel so everyone can verify the repair.</small></div>
+          <div class="field full resolution-field" id="mediaField" hidden>
+            <label for="fMedia">Photo or video evidence</label>
+            <input id="fMedia" type="file" accept="image/*,video/*" multiple>
+            <small class="field-help">Attach up to 5 images or videos to this check. Files up to 50 MB each; 100 MB total.</small>
+            <div class="media-list" id="mediaList"></div>
+          </div>
+          <div class="field full"><label for="fNotes">Notes / bug link</label><input id="fNotes" maxlength="240" placeholder="Optional ticket, URL, or context"></div>
+        </div>
+        <div class="form-actions"><button type="button" class="btn danger" id="deleteBtn" style="visibility:hidden">Delete check</button><div class="form-actions-right"><button type="button" class="btn" id="cancelBtn">Cancel</button><button type="submit" class="btn primary" id="saveBtn">Add check</button></div></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (() => {
+      const STORAGE_KEY = 'testboard-checks-v2';
+      const LEGACY_KEY = 'testboard-checks-v1';
+      const MEDIA_DB = 'avenue-developer-list-media-v1';
+      const MEDIA_STORE = 'files';
+      const MAX_MEDIA_FILE = 50 * 1024 * 1024;
+      const MAX_MEDIA_TOTAL = 100 * 1024 * 1024;
+      const MAX_MEDIA_COUNT = 5;
+      const CHECKS_TABLE = 'developer_checks';
+      const EVIDENCE_BUCKET = 'avenue-evidence';
+      const legacySampleIds = new Set(['c1','c2','c3','c4','c5','c6','c7','c8']);
+      const starter = [
+        ['Police','Evidence'],['Police','MDT'],['Police','Prison'],['Police','Fleet'],
+        ['Firefighter','Truck interactions'],['Firefighter','Fleet'],['Firefighter','Test 1 fire call'],
+        ['Restaurants','Cash Register'],['Restaurants','Food Prep'],['Restaurants','Bill yourself'],
+        ['EMS','Equipment'],['EMS','Ambulance interactions'],['EMS','Check-in'],
+        ['World Props','Vending machines'],['World Props','Dumpsters / Bins'],
+        ['Petty Crimes','Signs'],['Petty Crimes','Speed bombs'],['Petty Crimes','Steal converter'],['Petty Crimes','Air cons'],['Petty Crimes','Others...'],
+        ['Boosting','Complete a boost'],
+        ['Civ Jobs','Check interactions (no full job runs needed)','Verify the interaction works. A full job run is not needed.'],
+        ['Activities / Social Games','Zipline'],['Activities / Social Games','Hot air balloon'],['Activities / Social Games','Table games'],
+        ['Server Shops','Shops'],['Server Shops','Petrol Stations'],['Server Shops','Banks'],
+        ['Grind Jobs','Mining'],['Grind Jobs','Fishing'],['Grind Jobs','Panning'],['Grind Jobs','Recycling'],
+        ['Heists','Art Gallery'],['Heists','Fleeca Bank'],['Heists','Vangelico']
+      ].map(([category,title,details=''], i) => ({id:`server-check-${i+1}`,title,category,priority:'Medium',status:'To do',owner:'',environment:'',details,reasoning:'',notes:'',resultReason:'',attachments:[],updated:i+1}));
+      let activeFilter = 'All';
+      let activeCategory = '';
+      let editingId = null;
+      let previousFormStatus = 'To do';
+      let pendingAttachments = [];
+      const collapsedGroups = new Set();
+      const expandedChecks = new Set();
+      const cloudConfig = window.AVENUE_SUPABASE_CONFIG || {};
+      const cloudMode = Boolean(cloudConfig.url && cloudConfig.anonKey && !String(cloudConfig.url).includes('YOUR_PROJECT_ID') && !String(cloudConfig.anonKey).includes('PASTE_'));
+      let supabaseClient = null;
+      let realtimeChannel = null;
+      let cloudRefreshTimer = null;
+      let mediaDbPromise = null;
+      const mediaUrlCache = new Map();
+      const $ = id => document.getElementById(id);
+      const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      let checks = loadData();
+      function openMediaDb() {
+        if (!window.indexedDB) return Promise.reject(new Error('This browser does not support file storage.'));
+        if (!mediaDbPromise) mediaDbPromise=new Promise((resolve,reject)=>{
+          const request=indexedDB.open(MEDIA_DB,1);
+          request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(MEDIA_STORE))db.createObjectStore(MEDIA_STORE,{keyPath:'id'});};
+          request.onsuccess=()=>resolve(request.result);
+          request.onerror=()=>reject(request.error||new Error('Could not open browser file storage.'));
+        });
+        return mediaDbPromise;
+      }
+      async function putMedia(id,blob,fileName='evidence') {
+        if(cloudMode) {
+          const safeName=String(fileName).replace(/[^a-zA-Z0-9._-]+/g,'_').slice(-100)||'evidence';
+          const path=`${id}/${safeName}`;
+          const {error}=await supabaseClient.storage.from(EVIDENCE_BUCKET).upload(path,blob,{contentType:blob.type||'application/octet-stream',upsert:false});
+          if(error)throw error;
+          mediaUrlCache.delete(id);
+          return path;
+        }
+        const db=await openMediaDb();
+        return new Promise((resolve,reject)=>{const tx=db.transaction(MEDIA_STORE,'readwrite');tx.objectStore(MEDIA_STORE).put({id,blob});tx.oncomplete=()=>{revokeMediaUrl(id);resolve('');};tx.onerror=()=>reject(tx.error||new Error('Could not save attachment.'));tx.onabort=()=>reject(tx.error||new Error('Attachment save was cancelled.'));});
+      }
+      async function readMedia(id) {
+        const db=await openMediaDb();
+        return new Promise((resolve,reject)=>{const request=db.transaction(MEDIA_STORE,'readonly').objectStore(MEDIA_STORE).get(id);request.onsuccess=()=>resolve(request.result||null);request.onerror=()=>reject(request.error||new Error('Could not read attachment.'));});
+      }
+      async function deleteMedia(id) {
+        revokeMediaUrl(id);
+        const db=await openMediaDb();
+        return new Promise((resolve,reject)=>{const tx=db.transaction(MEDIA_STORE,'readwrite');tx.objectStore(MEDIA_STORE).delete(id);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||new Error('Could not remove attachment.'));});
+      }
+      function revokeMediaUrl(id) { const url=mediaUrlCache.get(id);if(url){URL.revokeObjectURL(url);mediaUrlCache.delete(id);} }
+      async function mediaUrl(id) {
+        if(mediaUrlCache.has(id))return mediaUrlCache.get(id);
+        if(cloudMode) {
+          const attachment=checks.flatMap(check=>check.attachments||[]).find(file=>file.id===id);
+          if(!attachment?.path)return '';
+          const {data,error}=await supabaseClient.storage.from(EVIDENCE_BUCKET).createSignedUrl(attachment.path,3600);
+          if(error)throw error;
+          return data?.signedUrl||'';
+        }
+        const entry=await readMedia(id);if(!entry||!entry.blob)return '';
+        const url=URL.createObjectURL(entry.blob);mediaUrlCache.set(id,url);return url;
+      }
+      async function deleteAttachment(file) {
+        if(cloudMode) {
+          if(file?.path) { const {error}=await supabaseClient.storage.from(EVIDENCE_BUCKET).remove([file.path]);if(error)throw error; }
+          mediaUrlCache.delete(file?.id);
+          return;
+        }
+        if(file?.id)await deleteMedia(file.id);
+      }
+      function blobToDataUrl(blob) { return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(reader.error||new Error('Could not read attachment for export.'));reader.readAsDataURL(blob);}); }
+      function dataUrlToBlob(dataUrl,fallbackType) {
+        const comma=dataUrl.indexOf(',');if(comma<0)throw new Error('Invalid attachment data');
+        const header=dataUrl.slice(0,comma);const type=(header.match(/^data:([^;]+)/)||[])[1]||fallbackType||'application/octet-stream';
+        const binary=atob(dataUrl.slice(comma+1));const bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+        return new Blob([bytes],{type});
+      }
+      function normalizeCheck(item) {
+        let status = item.status === 'Blocked' ? 'Rejected' : item.status;
+        const resultReason=String(item.resultReason || item.reason || '').trim();
+        const attachments=Array.isArray(item.attachments)?item.attachments.filter(file=>file&&file.id).map(file=>({id:String(file.id),name:String(file.name||'Evidence file'),type:String(file.type||''),size:Number(file.size)||0,path:String(file.path||'')})):[];
+        if(!['To do','In progress','Passed','Rejected','Fixed'].includes(status)) status='To do';
+        return {...item, status, reasoning:String(item.reasoning||''),resultReason:['Passed','Rejected'].includes(status)?resultReason:'',fixReason:status==='Fixed'?String(item.fixReason||'').trim():'',fixedAt:item.fixedAt||null,fixedByName:String(item.fixedByName||''),attachments};
+      }
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) { const parsed = JSON.parse(raw); if (Array.isArray(parsed)) return parsed.map(normalizeCheck); }
+          const legacyRaw = localStorage.getItem(LEGACY_KEY);
+          if (legacyRaw) {
+            const legacy = JSON.parse(legacyRaw);
+            const custom = Array.isArray(legacy) ? legacy.filter(item => !legacySampleIds.has(String(item.id))).map(normalizeCheck) : [];
+            const migrated = [...starter.map(item => ({...item})), ...custom];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+            return migrated;
+          }
+        } catch (e) { console.warn('Could not read saved checklist.', e); }
+        return starter.map(item => ({...item}));
+      }
+      function toDatabaseCheck(item) {
+        return {id:String(item.id),title:item.title,category:item.category,priority:item.priority,status:item.status,owner:item.owner||'',environment:item.environment||'',details:item.details||'',reasoning:item.reasoning||'',notes:item.notes||'',result_reason:item.resultReason||'',fix_reason:item.fixReason||'',attachments:item.attachments||[]};
+      }
+      function fromDatabaseCheck(row) {
+        return normalizeCheck({id:row.id,title:row.title,category:row.category,priority:row.priority,status:row.status,owner:row.owner,environment:row.environment,details:row.details,reasoning:row.reasoning,notes:row.notes,resultReason:row.result_reason,fixReason:row.fix_reason,attachments:row.attachments,fixedAt:row.fixed_at,fixedByName:row.fixed_by_name,updated:row.updated_at?new Date(row.updated_at).getTime():Date.now()});
+      }
+      async function saveData(changed=checks) {
+        if(cloudMode) {
+          const records=(Array.isArray(changed)?changed:[changed]).filter(Boolean);
+          if(!records.length)return;
+          const {data,error}=await supabaseClient.from(CHECKS_TABLE).upsert(records.map(toDatabaseCheck)).select();
+          if(error)throw error;
+          $('saveLabel').textContent='Shared workspace · saved';
+          return data?.[0]?fromDatabaseCheck(data[0]):null;
+        }
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checks)); $('saveLabel').textContent = 'Saved in this browser'; }
+        catch (e) { $('saveLabel').textContent = 'Could not save'; toast('Browser storage is full. Export a backup to keep your changes.');throw e; }
+      }
+      function statusCounts() {
+        const n = status => checks.filter(c => c.status === status).length;
+        return {all:checks.length,todo:n('To do'),progress:n('In progress'),passed:n('Passed'),rejected:n('Rejected'),fixed:n('Fixed')};
+      }
+      function render() {
+        const counts = statusCounts();
+        $('countAll').textContent=counts.all; $('countTodo').textContent=counts.todo; $('countProgress').textContent=counts.progress; $('countPassed').textContent=counts.passed; $('countRejected').textContent=counts.rejected; $('countFixed').textContent=counts.fixed;
+        $('totalStat').textContent=counts.all; $('passedStat').innerHTML=`${counts.passed} <small>checks</small>`; $('todoStat').innerHTML=`${counts.todo} <small>checks</small>`; $('inProgressStat').innerHTML=`${counts.progress} <small>checks</small>`; $('rejectedStat').innerHTML=`${counts.rejected} <small>checks</small>`;
+        $('fixedStatValue').innerHTML=`${counts.fixed} <small>checks</small>`;
+        $('fixedFilterButton').hidden=false;$('fixedStat').hidden=false;$('fFixedOption').hidden=false;
+        const pct=counts.all ? Math.round(counts.passed/counts.all*100) : 0;
+        $('progressPercent').textContent=pct+'%'; $('progressBar').style.width=pct+'%'; $('sidePercent').textContent=pct+'%'; $('sideProgressBar').style.width=pct+'%';
+        $('progressCopy').textContent=counts.all ? `${counts.passed} of ${counts.all} checks passed${counts.rejected ? ` · ${counts.rejected} rejected` : ''}.` : 'Add a check to start tracking this test run.';
+        $('sideProgressCopy').textContent=counts.all ? `${counts.passed} of ${counts.all} checks passed` : 'Your first checklist is ready to go.';
+        renderCategories();
+        updateNav();
+        const query=$('searchInput').value.trim().toLowerCase();
+        const visibleChecks=checks;
+        let items=visibleChecks.filter(c => (activeFilter==='All' || c.status===activeFilter) && (!activeCategory || c.category===activeCategory) && (!query || [c.title,c.category,c.owner,c.environment,c.details,c.reasoning,c.notes,c.resultReason,c.fixReason,...(c.attachments||[]).map(file=>file.name)].join(' ').toLowerCase().includes(query)));
+        const sort=$('sortSelect').value;
+        if (sort==='alpha') items.sort((a,b)=>a.title.localeCompare(b.title));
+        else if (sort==='recent') items.sort((a,b)=>(b.updated||0)-(a.updated||0));
+        else { const rank={High:0,Medium:1,Low:2}; items.sort((a,b)=>(rank[a.priority]??1)-(rank[b.priority]??1) || (a.updated||0)-(b.updated||0)); }
+        $('listTitle').textContent=activeCategory || activeFilter==='All' ? (activeCategory || 'All checks') : activeFilter;
+        $('visibleCount').textContent=`${items.length} ${items.length===1?'check':'checks'}`;
+        const root=$('checklist');
+        if (!items.length) { root.innerHTML=`<div class="empty"><strong>${visibleChecks.length ? 'No checks match these filters' : 'Your checklist is empty'}</strong>${visibleChecks.length ? 'Try another search or filter.' : 'Add your first check to get started.'}</div>`; return; }
+        const groupOrder=[];
+        items.forEach(c=>{if(!groupOrder.includes(c.category)) groupOrder.push(c.category);});
+        root.innerHTML=groupOrder.map(category=>{
+          const group=items.filter(c=>c.category===category);
+          const collapsed=collapsedGroups.has(category);
+          const passed=group.filter(c=>c.status==='Passed').length;
+          const percent=group.length?Math.round(passed/group.length*100):0;
+          return `<section class="group ${collapsed?'collapsed':''}"><button class="group-head group-toggle" type="button" data-toggle-group="${esc(category)}" aria-expanded="${!collapsed}"><i class="group-dot"></i><span class="group-title">${esc(category)}</span><span class="group-progress"><span>${passed}/${group.length} passed</span><i><b style="width:${percent}%"></b></i></span><small>${group.length}</small><span class="group-chevron" aria-hidden="true">⌄</span></button><div class="group-panel"><div class="test-list">${group.map((c,index)=>cardHtml(c,index)).join('')}</div></div></section>`;
+        }).join('');
+        root.querySelectorAll('[data-toggle-group]').forEach(btn=>btn.addEventListener('click',()=>{
+          const category=btn.dataset.toggleGroup;const collapsed=collapsedGroups.has(category);
+          if(collapsed)collapsedGroups.delete(category);else collapsedGroups.add(category);
+          btn.closest('.group').classList.toggle('collapsed',!collapsed);btn.setAttribute('aria-expanded',String(collapsed));
+          if(collapsed)btn.closest('.group').querySelectorAll('.test-card.expanded').forEach(card=>hydrateCardMedia(card));
+        }));
+        root.querySelectorAll('.check').forEach(el=>el.addEventListener('change',()=>setStatus(el.dataset.id,el.checked?'Passed':'To do')));
+        root.querySelectorAll('[data-edit]').forEach(el=>el.addEventListener('click',()=>openModal(el.dataset.edit)));
+        root.querySelectorAll('[data-status]').forEach(el=>el.addEventListener('change',()=>setStatus(el.dataset.id,el.value)));
+        root.querySelectorAll('[data-delete]').forEach(el=>el.addEventListener('click',()=>deleteCheck(el.dataset.delete)));
+        root.querySelectorAll('[data-expand-check]').forEach(btn=>btn.addEventListener('click',()=>{
+          const id=btn.dataset.expandCheck;const expanded=expandedChecks.has(id);
+          if(expanded)expandedChecks.delete(id);else expandedChecks.add(id);
+          const card=btn.closest('.test-card');card.classList.toggle('expanded',!expanded);btn.setAttribute('aria-expanded',String(!expanded));
+          if(!expanded)hydrateCardMedia(card);
+        }));
+        hydrateCardMedia(root);
+      }
+      let pageTransitionTimer;
+      function renderWithTransition() {
+        const layout=$('pageLayout');
+        const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if(!reduceMotion && typeof document.startViewTransition==='function') {
+          try { document.startViewTransition(()=>render()); return; } catch(error) { /* Use the CSS fallback below. */ }
+        }
+        clearTimeout(pageTransitionTimer);
+        layout.classList.remove('page-refresh');
+        render();
+        requestAnimationFrame(()=>{
+          layout.classList.remove('page-refresh');
+          void layout.offsetWidth;
+          layout.classList.add('page-refresh');
+          pageTransitionTimer=setTimeout(()=>layout.classList.remove('page-refresh'),450);
+        });
+      }
+      function applyOpenAccessUI() {
+        document.body.classList.add('can-manage-fixed');
+        $('fixedFilterButton').hidden=false;$('fixedStat').hidden=false;$('fFixedOption').hidden=false;
+        $('statusField').hidden=false;$('importBtn').hidden=false;
+        $('headerAvatar').textContent='OPEN';$('headerAvatar').title='Open shared checklist';
+        $('footerSaveNote').textContent=cloudMode?'Changes sync live for everyone with the website link · Ctrl+K opens search.':'Changes save automatically in this browser · Ctrl+K opens search.';
+        $('footerShareNote').textContent=cloudMode?'Anyone with the link can add, edit, or remove checks.':'Export a JSON backup to share or move this checklist.';
+      }
+      async function loadCloudChecks() {
+        const {data,error}=await supabaseClient.from(CHECKS_TABLE).select('*').order('category').order('title');
+        if(error)throw error;
+        checks=(data||[]).map(fromDatabaseCheck);
+        mediaUrlCache.forEach(url=>{if(url.startsWith('blob:'))URL.revokeObjectURL(url);});mediaUrlCache.clear();
+        $('saveLabel').textContent='Shared workspace · live';
+        render();
+      }
+      function subscribeToCloudChecks() {
+        if(realtimeChannel)supabaseClient.removeChannel(realtimeChannel);
+        realtimeChannel=supabaseClient.channel('avenue-developer-checklist')
+          .on('postgres_changes',{event:'*',schema:'public',table:CHECKS_TABLE},()=>{
+            clearTimeout(cloudRefreshTimer);cloudRefreshTimer=setTimeout(()=>loadCloudChecks().catch(error=>{console.error('Could not refresh shared checks.',error);$('saveLabel').textContent='Sync paused';}),180);
+          }).subscribe();
+      }
+      async function initializeCloud() {
+        if(!cloudMode){applyOpenAccessUI();render();return;}
+        applyOpenAccessUI();checks=[];render();
+        if(!window.supabase?.createClient){$('saveLabel').textContent='Shared service unavailable';toast('Could not load the shared checklist service. Refresh the page or check the connection.');return;}
+        supabaseClient=window.supabase.createClient(cloudConfig.url,cloudConfig.anonKey);
+        await loadCloudChecks();
+        subscribeToCloudChecks();
+      }
+      function cardHtml(c,index=0) {
+        const passed=c.status==='Passed';
+        const rejected=c.status==='Rejected';
+        const fixed=c.status==='Fixed';
+        const safeStatus=c.status.replaceAll(' ','-');
+        const expanded=expandedChecks.has(c.id);
+        const reason=c.resultReason ? `<div class="outcome-reason ${rejected?'is-rejected':''}"><strong>${passed?'Passed because':'Rejected because'}</strong><span>${esc(c.resultReason)}</span></div>` : (passed||rejected?`<div class="outcome-reason is-missing"><strong>Outcome reason needed</strong><span>Edit this check to record why it was ${passed?'passed':'rejected'}.</span></div>`:'');
+        const fixReason=fixed?`<div class="outcome-reason fixed-reason"><strong>Fix summary</strong><span>${esc(c.fixReason||'Marked fixed')}</span>${c.fixedByName?`<span class="fixed-meta">Fixed by ${esc(c.fixedByName)}${c.fixedAt?` · ${new Date(c.fixedAt).toLocaleDateString()}`:''}</span>`:''}</div>`:'';
+        const evidence=(c.attachments||[]).map(file=>{
+          const id=esc(file.id),name=esc(file.name||'Evidence file');
+          if(String(file.type||'').startsWith('video/'))return `<div class="card-attachment"><video controls preload="metadata" data-media-id="${id}" aria-label="Video evidence: ${name}"></video><span class="card-attachment-name">${name}</span></div>`;
+          if(String(file.type||'').startsWith('image/'))return `<div class="card-attachment"><a data-media-link-id="${id}" target="_blank" rel="noopener noreferrer" aria-label="Open image evidence: ${name}"><img data-media-id="${id}" alt="Evidence: ${name}"></a><span class="card-attachment-name">${name}</span></div>`;
+          return `<div class="card-attachment"><span class="card-attachment-name">${name}</span></div>`;
+        }).join('');
+        const evidenceHtml=evidence?`<div class="card-media" aria-label="Evidence attachments">${evidence}</div>`:'';
+        const extraContent=`${c.details?`<p class="test-desc">${esc(c.details)}</p>`:''}${c.reasoning?`<div class="outcome-reason"><strong>Reason / context</strong><span>${esc(c.reasoning)}</span></div>`:''}${reason}${fixReason}${evidenceHtml}<div class="meta">${c.owner?`<span>♙ ${esc(c.owner)}</span>`:''}${c.environment?`<span>⌘ ${esc(c.environment)}</span>`:''}${c.notes?`<span title="${esc(c.notes)}">↗ ${esc(c.notes.length>34?c.notes.slice(0,34)+'…':c.notes)}</span>`:''}</div>`;
+        const extraEmpty=!c.details&&!c.reasoning&&!reason&&!fixReason&&!evidenceHtml&&!c.owner&&!c.environment&&!c.notes;
+        const statusControl=`<select class="pill status-${safeStatus}" data-status data-id="${esc(c.id)}" aria-label="Status for ${esc(c.title)}">${['To do','In progress','Passed','Rejected','Fixed'].map(s=>`<option ${c.status===s?'selected':''}>${s}</option>`).join('')}</select>`;
+        const editActions=`<button class="icon-btn" data-edit="${esc(c.id)}" title="Edit check" aria-label="Edit check">✎</button><button class="icon-btn" data-delete="${esc(c.id)}" title="Delete check" aria-label="Delete check">×</button>`;
+        const checkControl=`<input class="check" type="checkbox" aria-label="Mark ${esc(c.title)} as passed" ${passed?'checked':''} data-id="${esc(c.id)}">`;
+        return `<article class="test-card ${passed?'is-passed':''} ${expanded?'expanded':''}" style="--stagger:${Math.min(index,12)*38}ms">
+          ${checkControl}
+          <div class="test-main">
+            <div class="test-title-line"><span class="test-title">${esc(c.title)}</span><span class="priority ${esc(c.priority)}">${esc(c.priority)}</span><button class="detail-toggle" type="button" data-expand-check="${esc(c.id)}" aria-expanded="${expanded}" aria-label="${expanded?'Hide':'Show'} details for ${esc(c.title)}"><span>${expanded?'Hide':'Details'}</span><span class="detail-chevron" aria-hidden="true"></span></button></div>
+            <div class="card-extra"><div class="card-extra-inner">${extraEmpty?'<span class="no-extra">No extra notes yet. Edit this check to add steps, an owner, an environment, or a ticket link.</span>':extraContent}</div></div>
+          </div>
+          <div class="card-actions">
+            ${statusControl}${editActions}
+          </div>
+        </article>`;
+      }
+      async function hydrateCardMedia(root) {
+        await Promise.all(Array.from(root.querySelectorAll('[data-media-id]')).map(async element=>{
+          const id=element.dataset.mediaId;const host=element.closest('.card-attachment');
+          if(!host?.closest('.test-card')?.classList.contains('expanded')||host.closest('.group')?.classList.contains('collapsed'))return;
+          try {
+            const url=await mediaUrl(id);
+            if(!url){host?.classList.add('media-missing');return;}
+            if(!element.isConnected)return;
+            element.src=url;
+            if(element.tagName==='IMG'){const link=host?.querySelector('[data-media-link-id]');if(link)link.href=url;}
+          } catch(error) { host?.classList.add('media-missing'); }
+        }));
+      }
+      function renderCategories() {
+        const visible=checks;
+        const cats=[...new Set(visible.map(c=>c.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+        $('categoryNav').innerHTML=cats.map(cat=>`<button data-category="${esc(cat)}" class="${activeCategory===cat?'active':''}"><span class="nav-icon">·</span>${esc(cat)}<span class="count">${visible.filter(c=>c.category===cat).length}</span></button>`).join('') || '<span style="padding:4px 11px;color:var(--faint);font-size:11px">Add a check to create categories</span>';
+        $('categoryNav').querySelectorAll('[data-category]').forEach(btn=>btn.addEventListener('click',()=>{activeCategory=activeCategory===btn.dataset.category?'':btn.dataset.category;activeFilter='All';renderWithTransition();}));
+        $('categorySuggestions').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
+      }
+      function updateNav() { $('statusNav').querySelectorAll('[data-filter]').forEach(btn=>btn.classList.toggle('active',btn.dataset.filter===activeFilter && !activeCategory)); }
+      async function setStatus(id,status) {
+        const item=checks.find(c=>c.id===id); if(!item)return;
+        if(['Passed','Rejected','Fixed'].includes(status)) { openModal(id,status); return; }
+        const before={...item};
+        item.status=status; item.resultReason=''; item.fixReason=''; item.fixedAt=null; item.fixedByName=''; item.attachments=[]; item.updated=Date.now();
+        try {
+          const saved=await saveData(item);
+          if(saved)Object.assign(item,saved);
+          render();
+          for(const file of before.attachments||[])deleteAttachment(file).catch(()=>{});
+          toast(`Status changed to ${status}`);
+        } catch(error) { Object.assign(item,before);render();toast('Could not save the shared status. Please try again.'); }
+      }
+      function updateReasonField() {
+        const status=$('fStatus').value;
+        const needsReason=status==='Passed'||status==='Rejected';
+        const needsFixReason=status==='Fixed';
+        $('reasonField').hidden=!needsReason;
+        $('fixReasonField').hidden=!needsFixReason;
+        $('mediaField').hidden=false;
+        $('fReason').required=needsReason;
+        $('fFixReason').required=needsFixReason;
+        $('reasonLabel').textContent=status==='Rejected'?'Reason for rejection':'Reason for passing';
+        if(status==='Rejected')$('reasonHelp').textContent='Describe what failed and why this check is rejected. This note will appear on the card.';
+        else $('reasonHelp').textContent='Explain what you verified and why this check passed. This note will appear on the card.';
+      }
+      function createId() { return crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2)}`; }
+      function renderPendingAttachments() {
+        const root=$('mediaList');root.replaceChildren();
+        if(!pendingAttachments.length){const empty=document.createElement('span');empty.className='media-empty';empty.textContent='No evidence attached yet.';root.appendChild(empty);return;}
+        pendingAttachments.forEach((file,index)=>{
+          const card=document.createElement('div');card.className='media-pending';
+          const preview=document.createElement(file.type.startsWith('video/')?'video':'img');preview.className='media-preview';
+          if(preview.tagName==='VIDEO'){preview.controls=true;preview.preload='metadata';preview.setAttribute('aria-label',`Video evidence: ${file.name}`);}else preview.alt=`Evidence preview: ${file.name}`;
+          const name=document.createElement('span');name.className='media-pending-name';name.textContent=file.name;
+          const remove=document.createElement('button');remove.type='button';remove.className='btn danger media-remove';remove.textContent='Remove';remove.setAttribute('aria-label',`Remove ${file.name}`);
+          remove.addEventListener('click',()=>{const removed=pendingAttachments.splice(index,1)[0];if(removed.file&&removed.previewUrl)URL.revokeObjectURL(removed.previewUrl);renderPendingAttachments();});
+          card.append(preview,name,remove);root.appendChild(card);
+          const source=file.previewUrl?Promise.resolve(file.previewUrl):mediaUrl(file.id);
+          source.then(url=>{if(url&&preview.isConnected)preview.src=url;else card.classList.add('media-missing');}).catch(()=>card.classList.add('media-missing'));
+        });
+      }
+      function discardPendingAttachments() {
+        for(const file of pendingAttachments)if(file.file&&file.previewUrl)URL.revokeObjectURL(file.previewUrl);
+        pendingAttachments=[];
+      }
+      function addSelectedMedia(event) {
+        const files=Array.from(event.target.files||[]);let total=pendingAttachments.reduce((sum,file)=>sum+file.size,0);let rejected=false;
+        for(const file of files) {
+          if(!file.type.startsWith('image/')&&!file.type.startsWith('video/')){rejected=true;continue;}
+          if(file.size>MAX_MEDIA_FILE||total+file.size>MAX_MEDIA_TOTAL||pendingAttachments.length>=MAX_MEDIA_COUNT){rejected=true;continue;}
+          const attachment={id:createId(),name:file.name,type:file.type,size:file.size,file,previewUrl:URL.createObjectURL(file)};
+          pendingAttachments.push(attachment);total+=file.size;
+        }
+        event.target.value='';renderPendingAttachments();
+        if(rejected)toast('Some files were skipped: use up to 5 images/videos, 50 MB each, 100 MB total.');
+      }
+      function resetForm() { $('checkForm').reset(); $('fPriority').value='Medium'; $('fStatus').value='To do'; $('fReason').value=''; $('fFixReason').value=''; previousFormStatus='To do'; updateReasonField(); }
+      function openModal(id=null,pendingStatus=null) {
+        discardPendingAttachments();editingId=id; resetForm();
+        const item=checks.find(c=>c.id===id);
+        $('modalTitle').textContent=item?'Edit check':'Add a check'; $('modalSub').textContent=item?'Update the instructions or current status.':'Write down a task for the team to verify.';
+        $('saveBtn').textContent=item?'Save changes':'Add check'; $('deleteBtn').style.visibility=item?'visible':'hidden';
+        if(item){$('fTitle').value=item.title;$('fCategory').value=item.category;$('fPriority').value=item.priority;$('fStatus').value=pendingStatus||item.status;$('fOwner').value=item.owner||'';$('fEnvironment').value=item.environment||'';$('fDetails').value=item.details||'';$('fReasoning').value=item.reasoning||'';$('fNotes').value=item.notes||'';$('fReason').value=(!pendingStatus||pendingStatus===item.status)?(item.resultReason||''):'';$('fFixReason').value=(!pendingStatus||pendingStatus===item.status)?(item.fixReason||''):'';pendingAttachments=(!pendingStatus||pendingStatus===item.status)?(item.attachments||[]).map(file=>({...file,file:null,previewUrl:''})):[];}
+        previousFormStatus=$('fStatus').value;
+        updateReasonField();
+        $('modalBackdrop').classList.add('open');document.body.classList.add('modal-open');
+        renderPendingAttachments();
+        if(pendingStatus==='Fixed')$('fFixReason').focus();else if(['Passed','Rejected'].includes($('fStatus').value) && pendingStatus) $('fReason').focus(); else $('fTitle').focus();
+      }
+      function closeModal() { discardPendingAttachments();$('modalBackdrop').classList.remove('open');editingId=null;if(!teamBackdrop.classList.contains('open'))document.body.classList.remove('modal-open');render(); }
+      async function deleteCheck(id) { const item=checks.find(c=>c.id===id); if(!item)return; if(!confirm(`Delete “${item.title}”?`))return; const before=checks;try { if(cloudMode){const {error}=await supabaseClient.from(CHECKS_TABLE).delete().eq('id',id);if(error)throw error;} checks=checks.filter(c=>c.id!==id);if(!cloudMode)await saveData();closeModal();for(const file of item.attachments||[])deleteAttachment(file).catch(()=>{});toast('Check deleted'); } catch(error) { checks=before;render();toast('Could not delete this check. Check your connection and try again.'); } }
+      function toast(message) { const el=$('toast'); el.textContent=message; el.classList.add('show'); clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove('show'),2200); }
+      const owners=[
+        {name:'Jakers',image:'jakers.png'},
+        {name:'Badger',image:'badger.png'},
+        {name:'Conor',image:'conor.png'},
+        {name:'British89',image:'british89.png'}
+      ];
+      const developers=[
+        {name:'!Dalehudzz',image:'dale.png'},
+        {name:'Rexality',image:'rexality.png'},
+        {name:'Zinthyn',image:'zinthyn.png'},
+        {name:'Becs Mac',image:'becs.png'},
+        {name:'Chris4',image:'chris.png'},
+        {name:'Fedorino',image:'fedorino.png'},
+        {name:'itscdh',image:'itscdh.png'},
+        {name:'SnoopyD',image:'snoopyd.png'},
+        {name:'M',image:'m.png'}
+      ];
+      function memberCard(member,role,index,isOwner=false) {
+        return `<article class="member-card ${isOwner?'owner-card':''}" style="--delay:${Math.min(index,12)*35}ms"><img class="member-avatar" src="assets/team/${esc(member.image)}" alt="${esc(member.name)}" loading="lazy"><div class="member-copy"><span class="member-name">${esc(member.name)}</span><span class="member-role">${role}</span></div></article>`;
+      }
+      $('ownerGrid').innerHTML=owners.map((member,index)=>memberCard(member,'Owner',index,true)).join('');
+      $('developerGrid').innerHTML=developers.map((member,index)=>memberCard(member,'Developer',index)).join('');
+      const teamBackdrop=$('teamBackdrop');
+      function openTeam() { teamBackdrop.classList.add('open');teamBackdrop.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');$('teamClose').focus(); }
+      function closeTeam() { teamBackdrop.classList.remove('open');teamBackdrop.setAttribute('aria-hidden','true');if(!$('modalBackdrop').classList.contains('open'))document.body.classList.remove('modal-open');$('teamBtn').focus(); }
+      $('statusNav').addEventListener('click',event=>{const btn=event.target.closest('[data-filter]');if(!btn)return;activeFilter=btn.dataset.filter;activeCategory='';renderWithTransition();});
+      $('addBtn').addEventListener('click',()=>openModal()); $('closeModal').addEventListener('click',closeModal); $('cancelBtn').addEventListener('click',closeModal);
+      $('teamBtn').addEventListener('click',openTeam); $('teamClose').addEventListener('click',closeTeam);
+      teamBackdrop.addEventListener('click',event=>{if(event.target===teamBackdrop)closeTeam();});
+      teamBackdrop.addEventListener('keydown',event=>{if(event.key!=='Tab')return;const focusable=Array.from(teamBackdrop.querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(el=>!el.disabled);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}});
+      $('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal();});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(teamBackdrop.classList.contains('open'))closeTeam();if($('modalBackdrop').classList.contains('open'))closeModal();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('searchInput').focus();}});
+      $('deleteBtn').addEventListener('click',()=>editingId&&deleteCheck(editingId));
+      $('fStatus').addEventListener('change',()=>{const next=$('fStatus').value;if(next!==previousFormStatus){$('fReason').value='';$('fFixReason').value='';discardPendingAttachments();renderPendingAttachments();}previousFormStatus=next;updateReasonField();});
+      $('fMedia').addEventListener('change',addSelectedMedia);
+      $('checkForm').addEventListener('submit',async e=>{
+        e.preventDefault();
+        const status=$('fStatus').value;
+        const isOutcome=['Passed','Rejected'].includes(status);
+        const isFixed=status==='Fixed';
+        const record={title:$('fTitle').value.trim(),category:$('fCategory').value.trim(),priority:$('fPriority').value,status,owner:$('fOwner').value.trim(),environment:$('fEnvironment').value.trim(),details:$('fDetails').value.trim(),reasoning:$('fReasoning').value.trim(),notes:$('fNotes').value.trim(),resultReason:isOutcome?$('fReason').value.trim():'',fixReason:isFixed?$('fFixReason').value.trim():'',attachments:[]};
+        if(!record.title||!record.category)return;
+        if(['Passed','Rejected'].includes(status)&&!record.resultReason){$('fReason').focus();toast('Add a reason before saving this outcome');return;}
+        if(isFixed&&!record.fixReason){$('fFixReason').focus();toast('Add a short fix summary before marking this fixed');return;}
+        const wasEditing=Boolean(editingId);
+        const existing=wasEditing?checks.find(c=>c.id===editingId):null;
+        const oldMedia=existing?(existing.attachments||[]):[];
+        const saveButton=$('saveBtn');saveButton.disabled=true;saveButton.textContent='Saving…';
+        try {
+          for(const file of pendingAttachments)if(file.file)file.path=await putMedia(file.id,file.file,file.name);
+          record.attachments=pendingAttachments.map(({id,name,type,size,path})=>({id,name,type,size,path:path||''}));
+          const savedId=existing?existing.id:createId();
+          let savedCheck=normalizeCheck({...existing,...record,id:savedId,updated:Date.now()});
+          if(cloudMode)savedCheck=(await saveData(savedCheck))||savedCheck;
+          const before=checks;
+          checks=existing?checks.map(check=>check.id===savedId?savedCheck:check):[savedCheck,...checks];
+          if(!cloudMode)try { await saveData(); } catch(error) { checks=before;throw error; }
+          if(isOutcome||isFixed||record.attachments.length||record.reasoning)expandedChecks.add(savedId);
+          const keep=new Set(record.attachments.map(file=>file.id));
+          for(const file of oldMedia)if(!keep.has(file.id))deleteAttachment(file).catch(()=>{});
+          closeModal();toast(wasEditing?'Check updated':'Check added');
+        } catch(error) { console.error('Could not save checklist item.',error);toast(cloudMode?'Could not save to the shared workspace. Check your connection and access.':'Could not save the evidence file. Try a smaller file or another browser.'); }
+        finally { saveButton.disabled=false;saveButton.textContent=wasEditing?'Save changes':'Add check'; }
+      });
+      $('searchInput').addEventListener('input',render); $('sortSelect').addEventListener('change',render);
+      async function exportChecklist() {
+        const button=$('exportBtn');button.disabled=true;
+        try {
+          const media=[];const seen=new Set();
+          for(const check of checks)for(const attachment of check.attachments||[]){
+            if(seen.has(attachment.id))continue;seen.add(attachment.id);
+            try{
+              let blob=null;
+              if(cloudMode){const url=await mediaUrl(attachment.id);if(url){const response=await fetch(url);if(response.ok)blob=await response.blob();}}
+              else {const entry=await readMedia(attachment.id);blob=entry?.blob||null;}
+              if(blob)media.push({id:attachment.id,name:attachment.name,type:attachment.type,size:attachment.size,data:await blobToDataUrl(blob)});
+            }catch(error){}
+          }
+          const data={format:'avenue-developer-list',version:2,exportedAt:new Date().toISOString(),checks,media};
+          const blob=new Blob([JSON.stringify(data)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`avenue-developer-list-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+          toast(`Checklist exported${media.length?` with ${media.length} media files`:''}`);
+        } catch(error) { toast('Could not export the checklist. Try again after checking browser storage.'); }
+        finally { button.disabled=false; }
+      }
+      async function importChecklist(file) {
+        if(cloudMode)throw new Error('Import a checklist into a local copy before connecting it to the shared workspace.');
+        const parsed=JSON.parse(await file.text());const incoming=Array.isArray(parsed)?parsed:parsed.checks;
+        if(!Array.isArray(incoming))throw new Error('No checks array');
+        const valid=incoming.filter(c=>c&&typeof c.title==='string'&&typeof c.category==='string').map((c,i)=>normalizeCheck({id:String(c.id||`${Date.now()}-${i}`),title:c.title,category:c.category,priority:['High','Medium','Low'].includes(c.priority)?c.priority:'Medium',status:['To do','In progress','Passed','Rejected','Blocked','Fixed'].includes(c.status)?c.status:'To do',owner:String(c.owner||''),environment:String(c.environment||''),details:String(c.details||''),reasoning:String(c.reasoning||''),notes:String(c.notes||''),resultReason:String(c.resultReason||c.reason||''),fixReason:String(c.fixReason||''),fixedAt:c.fixedAt||null,fixedByName:String(c.fixedByName||''),attachments:Array.isArray(c.attachments)?c.attachments:[],updated:Number(c.updated)||Date.now()}));
+        if(!valid.length)throw new Error('No valid checks');
+        if(checks.length&&!confirm(`Replace your current ${checks.length} checks with ${valid.length} imported checks, including any attached media?`))return;
+        const oldMedia=checks.flatMap(check=>(check.attachments||[]));
+        const mediaIdMap=new Map();
+        for(const check of valid)check.attachments=(check.attachments||[]).map(file=>{
+          const oldId=String(file.id);
+          if(!mediaIdMap.has(oldId))mediaIdMap.set(oldId,createId());
+          return {...file,id:mediaIdMap.get(oldId),path:''};
+        });
+        let importedMedia=0;
+        for(const item of Array.isArray(parsed.media)?parsed.media:[]) {
+          const newId=item&&mediaIdMap.get(String(item.id));
+          if(!item||!newId||typeof item.data!=='string'||item.data.length>MAX_MEDIA_FILE*1.45)continue;
+          try {
+            const blob=dataUrlToBlob(item.data,item.type);
+            if(blob.size<=MAX_MEDIA_FILE&&(blob.type.startsWith('image/')||blob.type.startsWith('video/'))){
+              if(cloudMode){const linked=valid.flatMap(check=>check.attachments||[]).find(file=>file.id===newId);if(linked){linked.path=await putMedia(newId,blob,item.name||'evidence');importedMedia++;}}
+              else {await putMedia(newId,blob);importedMedia++;}
+            }
+          } catch(error) {}
+        }
+        if(cloudMode){
+          const existingIds=checks.map(check=>check.id);
+          const incomingIds=new Set(valid.map(check=>check.id));
+          const {error:upsertError}=await supabaseClient.from(CHECKS_TABLE).upsert(valid.map(toDatabaseCheck));
+          if(upsertError)throw upsertError;
+          for(const id of existingIds)if(!incomingIds.has(id)){const {error}=await supabaseClient.from(CHECKS_TABLE).delete().eq('id',id);if(error)throw error;}
+        }
+        checks=valid;activeCategory='';activeFilter='All';if(!cloudMode)await saveData();
+        if(cloudMode)oldMedia.forEach(file=>deleteAttachment(file).catch(()=>{}));
+        else oldMedia.forEach(file=>deleteMedia(file.id).catch(()=>{}));
+        render();
+        const expected=checks.reduce((count,check)=>count+(check.attachments||[]).length,0);
+        toast(expected?`${valid.length} checks imported · ${importedMedia} media files available`:`${valid.length} checks imported`);
+      }
+      $('exportBtn').addEventListener('click',exportChecklist);
+      $('importBtn').addEventListener('click',()=>$('importFile').click());
+      $('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{await importChecklist(file);}catch(err){alert('Could not import this file. Choose an Avenue Developer List JSON export.');}finally{e.target.value='';}});
+      if(cloudMode)initializeCloud().catch(error=>{console.error('Could not initialize the shared checklist.',error);$('saveLabel').textContent='Shared setup needed';toast('Shared setup is incomplete. Check README.txt and the Supabase policies.');});
+      else { applyOpenAccessUI();render(); }
+    })();
+  </script>
+</body>
+</html>
